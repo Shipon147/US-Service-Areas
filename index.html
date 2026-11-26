@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USA Career Guide - Find Your Next Opportunity</title>
+    <style>
+        /* বেসিক রিসেট ও ফন্ট */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        /* উপরের ডার্ক বার */
+        .top-bar {
+            background-color: #0b192c;
+            color: #ffffff;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        /* নেভিগেশন মেনু */
+        header {
+            background-color: #ffffff;
+            padding: 18px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .logo span {
+            color: #1d4ed8;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #1d4ed8;
+        }
+
+        /* হিরো সেকশন (নীল অংশ) */
+        .hero {
+            background: linear-gradient(135deg, #102a54 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 55px 20px;
+        }
+        .hero-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+        .hero p {
+            font-size: 17px;
+            color: #e2e8f0;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 280px;
+        }
+        .btn-primary {
+            background-color: #ffffff;
+            color: #0f172a;
+            text-align: center;
+            padding: 15px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #ffffff;
+            text-align: center;
+            padding: 14px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            transition: background 0.2s;
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* অফার ও রিসোর্স সেকশন */
+        .section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 26px;
+            color: #0f172a;
+            margin-bottom: 10px;
+        }
+        .section-desc {
+            color: #475569;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .card h3 {
+            font-size: 19px;
+            margin-bottom: 10px;
+            color: #0f172a;
+        }
+        .card p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .card-btn {
+            display: block;
+            text-align: center;
+            background-color: #1d4ed8;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: background 0.2s;
+        }
+        .card-btn:hover {
+            background-color: #1e40af;
+        }
+
+        /* কীভাবে কাজ করে (How It Works) */
+        .steps-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        .step-item {
+            margin-bottom: 18px;
+        }
+        .step-item:last-child {
+            margin-bottom: 0;
+        }
+        .step-item strong {
+            color: #1d4ed8;
+            font-size: 16px;
+        }
+
+        /* ফুটার */
+        footer {
+            background-color: #0b192c;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 13px;
+            margin-top: 40px;
+        }
+        footer p {
+            max-width: 700px;
+            margin: 6px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- টপ বার -->
+    <div class="top-bar">
+        Helpful resources for your USA job search
+    </div>
+
+    <!-- হেডার ও নেভিগেশন -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">USA <span>Career Guide</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#resources">Job Resources</a></li>
+                    <li><a href="#how-to-apply">How to Apply</a></li>
+                    <li><a href="#job-safety">Job Safety</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- হিরো সেকশন -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="badge">PLAN &bull; PREPARE &bull; APPLY</div>
+            <h1>Find your next opportunity in the USA.</h1>
+            <p>Explore trusted job-search websites, prepare a stronger application, and learn practical steps for your career journey.</p>
+            <div class="btn-group">
+                <a href="#resources" class="btn-primary">Explore Job Resources</a>
+                <a href="#how-to-apply" class="btn-secondary">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- সিপিএ অফার / জব রিসোর্স সেকশন -->
+    <section id="resources" class="section">
+        <h2>Explore Job Resources</h2>
+        <p class="section-desc">Start with established employment websites. Search for roles that match your skills, experience, and work authorization.</p>
+
+        <div class="card-grid">
+            <!-- অফার কার্ড ১ -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">HIGH DEMAND</span>
+                    <h3>Remote & Work From Home Jobs</h3>
+                    <p>Browse verified entry-level and experienced remote positions across the United States with flexible schedules.</p>
+                </div>
+                <!-- নিচের href="#" এর জায়গায় আপনার CPA অফার লিংক বসাবেন -->
+                <a href="https://YOUR-CPA-OFFER-LINK-1.com" target="_blank" rel="nofollow" class="card-btn">View Available Roles &rarr;</a>
+            </div>
+
+            <!-- অফার কার্ড ২ -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">FAST HIRING</span>
+                    <h3>Warehouse, Delivery & Logistics</h3>
+                    <p>Immediate openings in major US cities. Check local availability and submit your quick application online.</p>
+                </div>
+                <!-- নিচের href="#" এর জায়গায় আপনার CPA অফার লিংক বসাবেন -->
+                <a href="https://YOUR-CPA-OFFER-LINK-2.com" target="_blank" rel="nofollow" class="card-btn">Check Local Openings &rarr;</a>
+            </div>
+
+            <!-- অফার কার্ড ৩ -->
+            <div class="card">
+                <div>
+                    <span class="card-tag">FREE ACCESS</span>
+                    <h3>Resume Builder & Job Alerts</h3>
+                    <p>Create an ATS-friendly US resume and get daily email alerts matched to your preferred zip code.</p>
+                </div>
+                <!-- নিচের href="#" এর জায়গায় আপনার CPA অফার লিংক বসাবেন -->
+                <a href="https://YOUR-CPA-OFFER-LINK-3.com" target="_blank" rel="nofollow" class="card-btn">Get Started Free &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- কীভাবে কাজ করে -->
+    <section id="how-to-apply" class="section">
+        <h2>How to Apply</h2>
+        <p class="section-desc">Follow these three simple steps to maximize your chances of getting hired.</p>
+        <div class="steps-box">
+            <div class="step-item">
+                <strong>Step 1: Choose a Category</strong>
+                <p>Select the job portal or resource above that best matches your current skills and location.</p>
+            </div>
+            <div class="step-item">
+                <strong>Step 2: Complete Your Profile</strong>
+                <p>Enter accurate contact details and zip code on the partner portal so employers can reach you.</p>
+            </div>
+            <div class="step-item">
+                <strong>Step 3: Submit & Follow Up</strong>
+                <p>Apply to multiple relevant listings and check your email regularly for interview invitations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- জব সেফটি ও ফুটার -->
+    <footer id="job-safety">
+        <p><strong>Job Safety Notice:</strong> Legitimate employers never ask for upfront payment or sensitive banking passwords during the application stage.</p>
+        <p>&copy; 2026 USA Career Guide. All rights reserved. | Privacy Policy | Terms of Use</p>
+    </footer>
+
+    <!-- সাব-আইডি (Sub-ID) অটো-ট্র্যাকিং স্ক্রিপ্ট -->
+    <script>
+        // URL-এ যদি কোনো ট্র্যাকিং প্যারামিটার থাকে (যেমন ?subid=123), তা অটোমেটিক অফার লিংকে যুক্ত হবে
+        document.addEventListener("DOMContentLoaded", function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const subId = urlParams.get('subid') || urlParams.get('s1');
+            if (subId) {
+                const offerLinks = document.querySelectorAll('.card-btn');
+                offerLinks.forEach(link => {
+                    const currentHref = link.getAttribute('href');
+                    if (currentHref && currentHref.startsWith('http')) {
+                        const separator = currentHref.includes('?') ? '&' : '?';
+                        link.setAttribute('href', currentHref + separator + 's1=' + encodeURIComponent(subId));
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
