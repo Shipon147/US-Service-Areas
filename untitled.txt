@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আমার নোটিফিকেশন ও মেসেজ হাব</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 22px;
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .filters button {
+      padding: 8px 14px;
+      border: 1px solid #ddd;
+      background: #f9f9f9;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .filters button.active {
+      background: #0d6efd;
+      color: #fff;
+      border-color: #0d6efd;
+    }
+    .msg-card {
+      border-left: 4px solid #0d6efd;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    .sender {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>সকল মেসেজ ও নোটিফিকেশন ড্যাশবোর্ড (ডেমো)</h1>
+
+    <div class="filters">
+      <button class="active" onclick="renderMessages('All', this)">সবগুলো</button>
+      <button onclick="renderMessages('WhatsApp', this)">WhatsApp</button>
+      <button onclick="renderMessages('Messenger', this)">Messenger</button>
+      <button onclick="renderMessages('Facebook', this)">Facebook</button>
+      <button onclick="renderMessages('TikTok', this)">TikTok</button>
+      <button onclick="renderMessages('Imo', this)">Imo</button>
+    </div>
+
+    <div id="feed"></div>
+  </div>
+
+  <script>
+    // ভবিষ্যতে এগুলো আপনার ডাটাবেস বা Webhook API থেকে আসবে
+    const messages = [
+      { app: "WhatsApp", sender: "রাকিব", text: "ভাই, আজকে কি ফ্রি আছেন?", time: "১০:১০ PM" },
+      { app: "Messenger", sender: "সুমাইয়া", text: "ফাইলটা পেয়েছি, ধন্যবাদ!", time: "১০:১৮ PM" },
+      { app: "Facebook", sender: "পেজ নোটিফিকেশন", text: "আপনার পোস্টে নতুন একটি কমেন্ট এসেছে।", time: "১০:২২ PM" },
+      { app: "TikTok", sender: "নতুন ফলোয়ার", text: "আপনাকে একজন নতুন ব্যক্তি ফলো করেছেন।", time: "১০:২৫ PM" },
+      { app: "Imo", sender: "আরিফ", text: "একটা কল দিয়েছিলাম, ধরেননি কেন?", time: "১০:২৯ PM" }
+    ];
+
+    function renderMessages(filterApp, btn) {
+      document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+
+      const feed = document.getElementById("feed");
+      const filtered = filterApp === "All"
+        ? messages
+        : messages.filter(m => m.app === filterApp);
+
+      feed.innerHTML = filtered.map(m => `
+        <div class="msg-card">
+          <div class="meta">${m.app} • ${m.time}</div>
+          <div class="sender">${m.sender}</div>
+          <div>${m.text}</div>
+        </div>
+      `).join("");
+    }
+
+    renderMessages("All");
+  </script>
+</body>
+</html>
